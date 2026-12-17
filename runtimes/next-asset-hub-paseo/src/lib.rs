@@ -3188,7 +3188,15 @@ pub mod migrations {
 	pub type SingleBlockMigrations = (Unreleased, Permanent);
 
 	/// MBM migrations to apply on runtime upgrade.
-	pub type MbmMigrations = (indiv_pallet_scarcity::migration::v4::MigrateToPledges<Runtime>,);
+	pub type MbmMigrations = (
+		indiv_pallet_scarcity::migration::v4::MigrateToPledges<Runtime>,
+		// Each runs only below its storage version, so they can stay listed.
+		pallet_revive::migrations::v4::Migration<Runtime>,
+		pallet_revive::migrations::v5::Migration<Runtime>,
+		pallet_revive::migrations::v6::Migration<Runtime>,
+		// Fails unless `pallet_revive` is at its in-code storage version, so it follows v6.
+		pallet_revive::migrations::native_to_pgas::Migration<Runtime>,
+	);
 }
 
 /// Executive: handles dispatch to the various modules.

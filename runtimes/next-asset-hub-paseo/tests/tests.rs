@@ -1281,13 +1281,13 @@ mod dap {
 		assert_ok,
 		traits::{
 			fungible::{Inspect, Mutate},
-			Get, OnIdle, SignedTransactionBuilder,
+			Get, GetStorageVersion, OnIdle, SignedTransactionBuilder,
 		},
 		weights::Weight,
 	};
 	use next_asset_hub_paseo_runtime::{
-		AllPalletsWithoutSystem, Balances, Executive, ExistentialDeposit, Runtime, RuntimeCall,
-		RuntimeOrigin, SessionKeys, System, TxExtensionV0, UncheckedExtrinsic,
+		AllPalletsWithoutSystem, Balances, Executive, ExistentialDeposit, Revive, Runtime,
+		RuntimeCall, RuntimeOrigin, SessionKeys, System, TxExtensionV0, UncheckedExtrinsic,
 	};
 	use pallet_revive::{
 		evm::{Account as EthereumAccount, GenericTransaction},
@@ -1418,6 +1418,9 @@ mod dap {
 			.with_para_id(ASSET_HUB_ID.into())
 			.build()
 			.execute_with(|| {
+				// Only a full genesis puts the storage version, and `pallet_revive` refuses calls
+				// below it.
+				Revive::in_code_storage_version().put::<Revive>();
 				let nonce_before = System::account_nonce(&account);
 				let remark = RuntimeCall::System(frame_system::Call::remark {
 					remark: b"signed ethereum transaction".to_vec(),

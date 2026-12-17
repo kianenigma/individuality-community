@@ -21,12 +21,12 @@ use frame_support::{
 	dispatch::GetDispatchInfo,
 	traits::{
 		fungibles::{Create, Inspect, Mutate},
-		Currency, Get, UnixTime,
+		Currency, Get, GetStorageVersion, UnixTime,
 	},
 };
 use next_asset_hub_paseo_runtime::{
-	Assets, Balances, PgasAdmin, PgasAssetId, PgasMinBalance, Runtime, RuntimeCall, RuntimeOrigin,
-	Scarcity, TxExtensionV1, INDIVIDUALITY_EXTENSION_VERSION,
+	Assets, Balances, PgasAdmin, PgasAssetId, PgasMinBalance, Revive, Runtime, RuntimeCall,
+	RuntimeOrigin, Scarcity, TxExtensionV1, INDIVIDUALITY_EXTENSION_VERSION,
 };
 use pallet_revive::{AddressMapper, Code, ExecConfig, TransactionLimits};
 use parachains_common::AccountId;
@@ -469,6 +469,8 @@ fn a_feeless_push_into_a_contract_lands_next_to_what_it_holds() {
 	sp_io::TestExternalities::from(storage).execute_with(|| {
 		frame_system::Pallet::<Runtime>::set_block_number(1);
 		pallet_timestamp::Pallet::<Runtime>::set_timestamp(1_000);
+		// Only a full genesis puts the storage version, and `pallet_revive` refuses calls below it.
+		Revive::in_code_storage_version().put::<Revive>();
 		let owner = AccountId::from([9u8; 32]);
 		let contract = deploy_contract(&owner);
 		let collection = Scarcity::do_create_collection(owner.clone()).expect("collection");
