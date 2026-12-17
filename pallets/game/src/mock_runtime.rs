@@ -1167,6 +1167,17 @@ impl sp_statement_store::StatementStore for MockStatementStore {
 	fn has_statement(&self, _: &sp_statement_store::Hash) -> bool {
 		unimplemented!();
 	}
+	fn hashes_by_topic(
+		&self,
+		_from: &sp_statement_store::HashWalkCursor,
+		_scan_limit: usize,
+		_wanted: &mut dyn FnMut(&Topic) -> bool,
+	) -> sp_statement_store::Result<sp_statement_store::HashesBatch> {
+		unimplemented!();
+	}
+	fn known_short_hashes(&self, _short_hashes: &[sp_statement_store::ShortHash]) -> Vec<bool> {
+		unimplemented!();
+	}
 	fn admission_watermark(&self) -> sp_statement_store::Result<u64> {
 		unimplemented!();
 	}

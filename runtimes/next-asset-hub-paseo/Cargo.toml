@@ -19,8 +19,6 @@ serde_json = { features = ["alloc"], workspace = true }
 # Local
 bp-asset-hub-paseo = { workspace = true }
 bp-bridge-hub-paseo = { workspace = true }
-bp-bridge-hub-kusama = { workspace = true }
-bp-bridge-hub-polkadot = { workspace = true }
 collectives-polkadot-runtime-constants = { workspace = true }
 paseo-runtime-constants = { workspace = true }
 system-parachains-constants = { workspace = true }
@@ -374,9 +372,7 @@ std = [
 	"assets-common/std",
 	"binary-merkle-tree/std",
 	"bp-asset-hub-paseo/std",
-	"bp-bridge-hub-kusama/std",
 	"bp-bridge-hub-paseo/std",
-	"bp-bridge-hub-polkadot/std",
 	"codec/std",
 	"cumulus-pallet-aura-ext/std",
 	"cumulus-pallet-parachain-system/std",

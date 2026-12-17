@@ -1266,7 +1266,7 @@ fn define_item_charges_each_metadata_entry_up_to_the_cap() {
 #[test]
 fn collection_metadata_insertion_stops_at_the_cap() {
 	new_test_ext().execute_with(|| {
-		let cap = <Test as crate::Config>::MaxCollectionMetadata::get();
+		let cap: u32 = <Test as crate::Config>::MaxCollectionMetadata::get();
 		assert_ok!(Scarcity::create_collection(RuntimeOrigin::signed(OWNER)));
 		for index in 0..cap {
 			assert_ok!(Scarcity::set_collection_metadata(
@@ -2705,7 +2705,7 @@ fn try_state_rejects_item_metadata_counter_mismatch() {
 fn try_state_rejects_collection_metadata_count_above_maximum() {
 	new_test_ext().execute_with(|| {
 		assert_ok!(Scarcity::create_collection(RuntimeOrigin::signed(OWNER)));
-		let cap = <Test as crate::Config>::MaxCollectionMetadata::get();
+		let cap: u32 = <Test as crate::Config>::MaxCollectionMetadata::get();
 		for index in 0..=cap {
 			CollectionMetadata::<Test>::insert(
 				0,

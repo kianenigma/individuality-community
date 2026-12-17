@@ -281,6 +281,8 @@ pub type Migrations = (
 	// Single use! - remove once the upgrade carrying it is live.
 	// polkadot-sdk#12876: `LastProcessedHrmpMessage` gains the HRMP sender.
 	cumulus_pallet_parachain_system::migration::MigrateV3ToV4<Runtime>,
+	// Single use! - remove once the upgrade carrying it is live.
+	pallet_xcm::migration::v2::MigrateToV2<Runtime>,
 	// permanent
 	pallet_xcm::migration::MigrateToLatestXcmVersion<Runtime>,
 	// permanent, a no-op once the chunk page hashes are set (via genesis on this runtime)
@@ -510,6 +512,7 @@ impl cumulus_pallet_parachain_system::Config for Runtime {
 	type ConsensusHook = ConsensusHook;
 	type WeightInfo = weights::cumulus_pallet_parachain_system::WeightInfo<Runtime>;
 	type RelayParentOffset = ConstU32<RELAY_PARENT_OFFSET>;
+	type ConsumptionRecordSource = ();
 	type SchedulingSignatureVerifier = ();
 }
 
@@ -1941,7 +1944,9 @@ impl_runtime_apis! {
 				}
 
 				fn batch_call(calls: Vec<RuntimeCall>) -> Option<RuntimeCall> {
-					Some(RuntimeCall::Utility(pallet_utility::Call::batch { calls }))
+					Some(RuntimeCall::Utility(pallet_utility::Call::batch {
+						calls: calls.into_iter().map(Into::into).collect(),
+					}))
 				}
 			}
 

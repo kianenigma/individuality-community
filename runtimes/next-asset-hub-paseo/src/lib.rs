@@ -868,6 +868,7 @@ impl cumulus_pallet_parachain_system::Config for Runtime {
 	type ConsensusHook = ConsensusHook;
 	type WeightInfo = weights::cumulus_pallet_parachain_system::WeightInfo<Runtime>;
 	type RelayParentOffset = ConstU32<RELAY_PARENT_OFFSET>;
+	type ConsumptionRecordSource = ();
 	type SchedulingSignatureVerifier = ();
 }
 
@@ -3160,6 +3161,7 @@ pub mod migrations {
 		indiv_pallet_members_subscriber::migration::MigrateV0ToV1<Runtime>,
 		// polkadot-sdk#12876: `LastProcessedHrmpMessage` gains the HRMP sender.
 		cumulus_pallet_parachain_system::migration::MigrateV3ToV4<Runtime>,
+		pallet_xcm::migration::v2::MigrateToV2<Runtime>,
 	);
 
 	/// Migrations/checks that do not need to be versioned and can run on every update.
@@ -3172,6 +3174,10 @@ pub mod migrations {
 	pub type MbmMigrations = (
 		pallet_revive::migrations::v3::Migration<Runtime>,
 		pallet_revive::migrations::v4::Migration<Runtime>,
+		pallet_revive::migrations::v5::Migration<Runtime>,
+		pallet_revive::migrations::v6::Migration<Runtime>,
+		// Fails unless `pallet_revive` is at its in-code storage version, so it follows v6.
+		pallet_revive::migrations::native_to_pgas::Migration<Runtime>,
 	);
 }
 
@@ -3531,7 +3537,9 @@ mod benches {
 		}
 
 		fn batch_call(calls: Vec<RuntimeCall>) -> Option<RuntimeCall> {
-			Some(RuntimeCall::Utility(pallet_utility::Call::batch { calls }))
+			Some(RuntimeCall::Utility(pallet_utility::Call::batch {
+				calls: calls.into_iter().map(Into::into).collect(),
+			}))
 		}
 	}
 

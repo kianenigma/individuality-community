@@ -25,7 +25,7 @@ use frame_support::{
 		fungible, fungibles,
 		fungibles::Inspect,
 		tokens::{Fortitude, Precision, Preservation},
-		Currency,
+		Currency, GetStorageVersion,
 	},
 	weights::Weight,
 	BoundedVec,
@@ -37,7 +37,7 @@ use indiv_support::{
 };
 use next_asset_hub_paseo_runtime::{
 	Assets, Balances, NftClaims, NftClaimsCollectionSelector, NftClaimsSelectorDepositLimit,
-	PgasAssetId, Runtime, RuntimeOrigin, Scarcity, System,
+	PgasAssetId, Revive, Runtime, RuntimeOrigin, Scarcity, System,
 };
 use pallet_revive::{Code, ExecConfig, StorageDeposit, TransactionLimits};
 use sp_core::H160;
@@ -58,6 +58,8 @@ fn new_test_ext() -> sp_io::TestExternalities {
 	ext.execute_with(|| {
 		System::set_block_number(1);
 		pallet_timestamp::Pallet::<Runtime>::set_timestamp(1_000);
+		// Only a full genesis puts the storage version, and `pallet_revive` refuses calls below it.
+		Revive::in_code_storage_version().put::<Revive>();
 	});
 	ext
 }
