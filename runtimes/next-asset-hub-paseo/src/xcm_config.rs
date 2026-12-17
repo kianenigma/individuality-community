@@ -644,6 +644,7 @@ impl pallet_xcm::Config for Runtime {
 	type MaxLockers = ConstU32<8>;
 	type WeightInfo = crate::weights::pallet_xcm::WeightInfo<Runtime>;
 	type AdminOrigin = EnsureRoot<AccountId>;
+	type TrapAccountLocation = pallet_xcm::AccountId32TrapLocation;
 	type MaxRemoteLockConsumers = ConstU32<0>;
 	type RemoteLockConsumerIdentifier = ();
 	// xcm_executor::Config::Aliasers uses pallet_xcm::AuthorizedAliasers.

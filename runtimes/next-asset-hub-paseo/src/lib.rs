@@ -880,6 +880,7 @@ impl cumulus_pallet_parachain_system::Config for Runtime {
 	type ConsensusHook = ConsensusHook;
 	type WeightInfo = weights::cumulus_pallet_parachain_system::WeightInfo<Runtime>;
 	type RelayParentOffset = ConstU32<RELAY_PARENT_OFFSET>;
+	type ConsumptionRecordSource = ();
 	type SchedulingSignatureVerifier = ();
 }
 
@@ -3177,7 +3178,7 @@ pub mod migrations {
 	use super::*;
 
 	/// Unreleased migrations. Add new ones here:
-	pub type Unreleased = ();
+	pub type Unreleased = (pallet_xcm::migration::v2::MigrateToV2<Runtime>,);
 
 	/// Migrations/checks that do not need to be versioned and can run on every update.
 	pub type Permanent =
@@ -3543,7 +3544,9 @@ mod benches {
 		}
 
 		fn batch_call(calls: Vec<RuntimeCall>) -> Option<RuntimeCall> {
-			Some(RuntimeCall::Utility(pallet_utility::Call::batch { calls }))
+			Some(RuntimeCall::Utility(pallet_utility::Call::batch {
+				calls: calls.into_iter().map(Into::into).collect(),
+			}))
 		}
 	}
 

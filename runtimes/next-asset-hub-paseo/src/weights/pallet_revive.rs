@@ -2679,20 +2679,6 @@ impl<T: frame_system::Config> pallet_revive::WeightInfo for WeightInfo<T> {
 			.saturating_add(T::DbWeight::get().reads(3))
 			.saturating_add(Weight::from_parts(0, 1).saturating_mul(n.into()))
 	}
-	/// Storage: UNKNOWN KEY `0x735f040a5d490f1107ad9c56f5ca00d2060e99e5378e562537cf3bc983e17b91` (r:2 w:1)
-	/// Proof: UNKNOWN KEY `0x735f040a5d490f1107ad9c56f5ca00d2060e99e5378e562537cf3bc983e17b91` (r:2 w:1)
-	/// Storage: `Revive::AccountInfoOf` (r:0 w:1)
-	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(301), added: 2776, mode: `MaxEncodedLen`)
-	fn v1_migration_step() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `136`
-		//  Estimated: `6076`
-		// Minimum execution time: 13_204_000 picoseconds.
-		Weight::from_parts(14_247_000, 0)
-			.saturating_add(Weight::from_parts(0, 6076))
-			.saturating_add(T::DbWeight::get().reads(2))
-			.saturating_add(T::DbWeight::get().writes(2))
-	}
 	/// Storage: `System::Account` (r:1 w:1)
 	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
 	/// Storage: `Revive::CodeInfoOf` (r:2 w:1)
@@ -2724,42 +2710,6 @@ impl<T: frame_system::Config> pallet_revive::WeightInfo for WeightInfo<T> {
 			.saturating_add(Weight::from_parts(0, 6196))
 			.saturating_add(T::DbWeight::get().reads(4))
 			.saturating_add(T::DbWeight::get().writes(3))
-	}
-	/// Storage: `Revive::CodeInfoOf` (r:2 w:0)
-	/// Proof: `Revive::CodeInfoOf` (`max_values`: None, `max_size`: Some(97), added: 2572, mode: `MaxEncodedLen`)
-	/// Storage: `Revive::NativeDepositOf` (r:1 w:1)
-	/// Proof: `Revive::NativeDepositOf` (`max_values`: None, `max_size`: Some(80), added: 2555, mode: `MaxEncodedLen`)
-	fn v4_code_upload_step() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `206`
-		//  Estimated: `6134`
-		// Minimum execution time: 16_286_000 picoseconds.
-		Weight::from_parts(17_339_000, 0)
-			.saturating_add(Weight::from_parts(0, 6134))
-			.saturating_add(T::DbWeight::get().reads(3))
-			.saturating_add(T::DbWeight::get().writes(1))
-	}
-	/// Storage: `Revive::AccountInfoOf` (r:2 w:0)
-	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(301), added: 2776, mode: `MaxEncodedLen`)
-	/// Storage: `Revive::OriginalAccount` (r:1 w:0)
-	/// Proof: `Revive::OriginalAccount` (`max_values`: None, `max_size`: Some(52), added: 2527, mode: `MaxEncodedLen`)
-	/// Storage: `Balances::Holds` (r:1 w:1)
-	/// Proof: `Balances::Holds` (`max_values`: None, `max_size`: Some(319), added: 2794, mode: `MaxEncodedLen`)
-	/// Storage: `Assets::Asset` (r:1 w:0)
-	/// Proof: `Assets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
-	/// Storage: `AssetsFreezer::Freezes` (r:1 w:0)
-	/// Proof: `AssetsFreezer::Freezes` (`max_values`: None, `max_size`: Some(105), added: 2580, mode: `MaxEncodedLen`)
-	/// Storage: `System::Account` (r:1 w:1)
-	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
-	fn v4_contract_step() -> Weight {
-		// Proof Size summary in bytes:
-		//  Measured:  `5130`
-		//  Estimated: `6542`
-		// Minimum execution time: 73_114_000 picoseconds.
-		Weight::from_parts(78_581_000, 0)
-			.saturating_add(Weight::from_parts(0, 6542))
-			.saturating_add(T::DbWeight::get().reads(7))
-			.saturating_add(T::DbWeight::get().writes(2))
 	}
 	/// Storage: `Revive::DeletionQueue` (r:2 w:1)
 	/// Proof: `Revive::DeletionQueue` (`max_values`: None, `max_size`: Some(174), added: 2649, mode: `MaxEncodedLen`)
@@ -2965,5 +2915,449 @@ impl<T: frame_system::Config> pallet_revive::WeightInfo for WeightInfo<T> {
 			.saturating_add(Weight::from_parts(8_377, 0).saturating_mul(d.into()))
 			.saturating_add(T::DbWeight::get().reads(3))
 			.saturating_add(T::DbWeight::get().writes(6))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `c` is `[0, 102400]`.
+	fn call_with_pvm_code_per_byte_hot(c: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 37_817_000 picoseconds.
+		Weight::from_parts(87_080_899, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 12
+			.saturating_add(Weight::from_parts(1_278, 0).saturating_mul(c.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `c` is `[1, 24576]`.
+	fn call_with_evm_code_per_byte_hot(c: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 32_194_000 picoseconds.
+		Weight::from_parts(33_293_198, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 7
+			.saturating_add(Weight::from_parts(1_805, 0).saturating_mul(c.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `n` is `[0, 383]`.
+	fn pvm_memory_rw_data_per_page(n: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 5_551_000 picoseconds.
+		Weight::from_parts(8_660_924, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 1_455
+			.saturating_add(Weight::from_parts(452_373, 0).saturating_mul(n.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `n` is `[0, 252]`.
+	fn pvm_memory_rw_data_init_per_page(n: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 5_551_000 picoseconds.
+		Weight::from_parts(4_010_282, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 9_433
+			.saturating_add(Weight::from_parts(1_163_991, 0).saturating_mul(n.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `n` is `[0, 383]`.
+	fn pvm_memory_stack_per_page(n: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 5_092_000 picoseconds.
+		Weight::from_parts(8_371_451, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 1_403
+			.saturating_add(Weight::from_parts(452_681, 0).saturating_mul(n.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::CodeInfoOf` (r:1 w:1)
+	/// Proof: `Revive::CodeInfoOf` (`max_values`: None, `max_size`: Some(97), added: 2572, mode: `Measured`)
+	/// Storage: `Revive::PristineCode` (r:1 w:0)
+	/// Proof: `Revive::PristineCode` (`max_values`: None, `max_size`: None, mode: `Measured`)
+	/// The range of component `w` is `[0, 1]`.
+	fn code_load(w: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `623`
+		//  Estimated: `4088`
+		// Minimum execution time: 12_507_000 picoseconds.
+		Weight::from_parts(13_481_595, 0)
+			.saturating_add(Weight::from_parts(0, 4088))
+			// Standard Error: 12_524
+			.saturating_add(Weight::from_parts(2_991_840, 0).saturating_mul(w.into()))
+			.saturating_add(T::DbWeight::get().reads(2))
+			.saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(w.into())))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::AccountInfoOf` (r:1 w:0)
+	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(317), added: 2792, mode: `Measured`)
+	fn chained_delegation_check() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `286`
+		//  Estimated: `3751`
+		// Minimum execution time: 8_744_000 picoseconds.
+		Weight::from_parts(9_666_000, 0)
+			.saturating_add(Weight::from_parts(0, 3751))
+			.saturating_add(T::DbWeight::get().reads(1))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn chained_delegation_check_hot() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 4_203_000 picoseconds.
+		Weight::from_parts(4_858_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::AccountInfoOf` (r:1 w:1)
+	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(317), added: 2792, mode: `Measured`)
+	/// Storage: `System::Account` (r:1 w:1)
+	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `Measured`)
+	/// The range of component `d` is `[0, 1]`.
+	fn burn(d: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `1481`
+		//  Estimated: `4946`
+		// Minimum execution time: 41_521_000 picoseconds.
+		Weight::from_parts(44_282_836, 0)
+			.saturating_add(Weight::from_parts(0, 4946))
+			// Standard Error: 50_425
+			.saturating_add(Weight::from_parts(21_152_892, 0).saturating_mul(d.into()))
+			.saturating_add(T::DbWeight::get().reads(2))
+			.saturating_add(T::DbWeight::get().writes(1))
+			.saturating_add(T::DbWeight::get().writes((1_u64).saturating_mul(d.into())))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn access_list_touch_cold_address_empty() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 380_000 picoseconds.
+		Weight::from_parts(482_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn access_list_touch_hot_address_single_element() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 257_000 picoseconds.
+		Weight::from_parts(341_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn access_list_touch_cold_address_full() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 1_295_000 picoseconds.
+		Weight::from_parts(1_473_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn access_list_touch_hot_address_full() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 1_354_000 picoseconds.
+		Weight::from_parts(1_489_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn access_list_touch_hot_upgrade() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 5_164_000 picoseconds.
+		Weight::from_parts(5_776_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn access_list_touch_hot_address_upgrade() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 1_508_000 picoseconds.
+		Weight::from_parts(1_747_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn access_list_rollback_address_amortization() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 1_554_000 picoseconds.
+		Weight::from_parts(1_737_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn seal_call_hot() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 40_494_000 picoseconds.
+		Weight::from_parts(42_974_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `d` is `[0, 1]`.
+	fn seal_call_transfer_hot(d: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 93_280_000 picoseconds.
+		Weight::from_parts(97_105_135, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 135_810
+			.saturating_add(Weight::from_parts(41_819_364, 0).saturating_mul(d.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	fn seal_delegate_call_hot() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 38_099_000 picoseconds.
+		Weight::from_parts(40_403_000, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 31]`.
+	fn modexp_odd_32(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 39_789_000 picoseconds.
+		Weight::from_parts(40_816_281, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 11_501
+			.saturating_add(Weight::from_parts(18_964_762, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 31]`.
+	fn modexp_odd_128(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 185_966_000 picoseconds.
+		Weight::from_parts(192_957_782, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 14_114
+			.saturating_add(Weight::from_parts(124_754_014, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 31]`.
+	fn modexp_odd_256(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 676_012_000 picoseconds.
+		Weight::from_parts(694_815_300, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 29_736
+			.saturating_add(Weight::from_parts(490_676_741, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 31]`.
+	fn modexp_odd_512(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 2_697_879_000 picoseconds.
+		Weight::from_parts(2_730_780_519, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 118_572
+			.saturating_add(Weight::from_parts(2_003_862_887, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 31]`.
+	fn modexp_odd_1024(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 10_857_102_000 picoseconds.
+		Weight::from_parts(10_891_318_984, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 430_801
+			.saturating_add(Weight::from_parts(8_134_784_437, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 1023]`.
+	fn modexp_even_32(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 14_319_000 picoseconds.
+		Weight::from_parts(18_338_559, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 2_092
+			.saturating_add(Weight::from_parts(1_914_174, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 1023]`.
+	fn modexp_even_128(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 20_084_000 picoseconds.
+		Weight::from_parts(27_844_305, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 2_107
+			.saturating_add(Weight::from_parts(6_667_366, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 1023]`.
+	fn modexp_even_256(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 25_378_000 picoseconds.
+		Weight::from_parts(37_930_786, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 6_278
+			.saturating_add(Weight::from_parts(20_422_573, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 1023]`.
+	fn modexp_even_512(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 28_942_000 picoseconds.
+		Weight::from_parts(35_303_423, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 12_795
+			.saturating_add(Weight::from_parts(67_127_905, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// The range of component `e` is `[0, 1023]`.
+	fn modexp_even_1024(e: u32, ) -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `0`
+		//  Estimated: `0`
+		// Minimum execution time: 12_782_000 picoseconds.
+		Weight::from_parts(137_316_635, 0)
+			.saturating_add(Weight::from_parts(0, 0))
+			// Standard Error: 106_653
+			.saturating_add(Weight::from_parts(231_073_590, 0).saturating_mul(e.into()))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::CodeInfoOf` (r:2 w:0)
+	/// Proof: `Revive::CodeInfoOf` (`max_values`: None, `max_size`: Some(97), added: 2572, mode: `MaxEncodedLen`)
+	/// Storage: `Revive::AccountInfoOf` (r:1 w:0)
+	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(317), added: 2792, mode: `MaxEncodedLen`)
+	/// Storage: `Revive::NativeDepositOf` (r:1 w:1)
+	/// Proof: `Revive::NativeDepositOf` (`max_values`: None, `max_size`: Some(112), added: 2587, mode: `MaxEncodedLen`)
+	fn native_to_pgas_code_step() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `432`
+		//  Estimated: `6134`
+		// Minimum execution time: 24_838_000 picoseconds.
+		Weight::from_parts(26_578_000, 0)
+			.saturating_add(Weight::from_parts(0, 6134))
+			.saturating_add(T::DbWeight::get().reads(4))
+			.saturating_add(T::DbWeight::get().writes(1))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::AccountInfoOf` (r:2 w:0)
+	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(317), added: 2792, mode: `MaxEncodedLen`)
+	/// Storage: `Revive::OriginalAccount` (r:1 w:0)
+	/// Proof: `Revive::OriginalAccount` (`max_values`: None, `max_size`: Some(52), added: 2527, mode: `MaxEncodedLen`)
+	fn native_to_pgas_account_step() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `2006`
+		//  Estimated: `6574`
+		// Minimum execution time: 21_747_000 picoseconds.
+		Weight::from_parts(23_384_000, 0)
+			.saturating_add(Weight::from_parts(0, 6574))
+			.saturating_add(T::DbWeight::get().reads(3))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::NativeDepositOf` (r:2 w:0)
+	/// Proof: `Revive::NativeDepositOf` (`max_values`: None, `max_size`: Some(112), added: 2587, mode: `MaxEncodedLen`)
+	fn native_to_pgas_row_step() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `178`
+		//  Estimated: `6164`
+		// Minimum execution time: 12_844_000 picoseconds.
+		Weight::from_parts(13_869_000, 0)
+			.saturating_add(Weight::from_parts(0, 6164))
+			.saturating_add(T::DbWeight::get().reads(2))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Balances::Holds` (r:1 w:1)
+	/// Proof: `Balances::Holds` (`max_values`: None, `max_size`: Some(409), added: 2884, mode: `MaxEncodedLen`)
+	/// Storage: `Assets::Asset` (r:1 w:1)
+	/// Proof: `Assets::Asset` (`max_values`: None, `max_size`: Some(210), added: 2685, mode: `MaxEncodedLen`)
+	/// Storage: `AssetsFreezer::Freezes` (r:1 w:1)
+	/// Proof: `AssetsFreezer::Freezes` (`max_values`: None, `max_size`: Some(123), added: 2598, mode: `MaxEncodedLen`)
+	/// Storage: `Assets::Account` (r:1 w:1)
+	/// Proof: `Assets::Account` (`max_values`: None, `max_size`: Some(134), added: 2609, mode: `MaxEncodedLen`)
+	/// Storage: `System::Account` (r:1 w:1)
+	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
+	/// Storage: `AssetsFreezer::FrozenBalances` (r:1 w:1)
+	/// Proof: `AssetsFreezer::FrozenBalances` (`max_values`: None, `max_size`: Some(84), added: 2559, mode: `MaxEncodedLen`)
+	/// Storage: `AssetsHolder::BalancesOnHold` (r:1 w:1)
+	/// Proof: `AssetsHolder::BalancesOnHold` (`max_values`: None, `max_size`: Some(84), added: 2559, mode: `MaxEncodedLen`)
+	/// Storage: `AssetsHolder::Holds` (r:1 w:1)
+	/// Proof: `AssetsHolder::Holds` (`max_values`: None, `max_size`: Some(429), added: 2904, mode: `MaxEncodedLen`)
+	fn native_to_pgas_swap_step() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `3494`
+		//  Estimated: `3894`
+		// Minimum execution time: 154_569_000 picoseconds.
+		Weight::from_parts(164_665_000, 0)
+			.saturating_add(Weight::from_parts(0, 3894))
+			.saturating_add(T::DbWeight::get().reads(8))
+			.saturating_add(T::DbWeight::get().writes(8))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::AccountInfoOf` (r:3 w:2)
+	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(317), added: 2792, mode: `MaxEncodedLen`)
+	fn v5_account_info_step() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `366`
+		//  Estimated: `9366`
+		// Minimum execution time: 13_146_000 picoseconds.
+		Weight::from_parts(14_280_000, 0)
+			.saturating_add(Weight::from_parts(0, 9366))
+			.saturating_add(T::DbWeight::get().reads(3))
+			.saturating_add(T::DbWeight::get().writes(2))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::NativeDepositOf` (r:3 w:2)
+	/// Proof: `Revive::NativeDepositOf` (`max_values`: None, `max_size`: Some(112), added: 2587, mode: `MaxEncodedLen`)
+	fn v5_native_deposit_step() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `192`
+		//  Estimated: `8751`
+		// Minimum execution time: 14_434_000 picoseconds.
+		Weight::from_parts(15_525_000, 0)
+			.saturating_add(Weight::from_parts(0, 8751))
+			.saturating_add(T::DbWeight::get().reads(3))
+			.saturating_add(T::DbWeight::get().writes(2))
+	}
+	// Copied from polkadot-sdk stable2612 asset-hub-westend until this pallet is benchmarked again.
+	/// Storage: `Revive::AccountInfoOf` (r:2 w:0)
+	/// Proof: `Revive::AccountInfoOf` (`max_values`: None, `max_size`: Some(317), added: 2792, mode: `MaxEncodedLen`)
+	/// Storage: `Revive::OriginalAccount` (r:1 w:0)
+	/// Proof: `Revive::OriginalAccount` (`max_values`: None, `max_size`: Some(52), added: 2527, mode: `MaxEncodedLen`)
+	/// Storage: `System::Account` (r:1 w:1)
+	/// Proof: `System::Account` (`max_values`: None, `max_size`: Some(128), added: 2603, mode: `MaxEncodedLen`)
+	fn v6_account_info_step() -> Weight {
+		// Proof Size summary in bytes:
+		//  Measured:  `3389`
+		//  Estimated: `6574`
+		// Minimum execution time: 35_760_000 picoseconds.
+		Weight::from_parts(38_087_000, 0)
+			.saturating_add(Weight::from_parts(0, 6574))
+			.saturating_add(T::DbWeight::get().reads(4))
+			.saturating_add(T::DbWeight::get().writes(1))
 	}
 }

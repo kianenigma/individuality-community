@@ -474,6 +474,7 @@ impl pallet_staking_async::Config for Runtime {
 	type PlanningEraOffset = ConstU32<6>;
 	type RcClientInterface = StakingRcClient;
 	type MaxEraDuration = MaxEraDuration;
+	type SlashRewardDecay = ();
 	type DisableMinting = ConstBool<true>;
 	type UnclaimedRewardHandler = Dap;
 	type RewardPots = pallet_staking_async::Seed<StakingPotsPalletId>;

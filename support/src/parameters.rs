@@ -117,8 +117,8 @@ mod tests {
 	fn at_least_one_raises_zero_to_one_and_passes_positive_values_through() {
 		assert_eq!(AtLeastOne::<ZeroU32>::get(), 1);
 		assert_eq!(AtLeastOne::<ZeroU8>::get(), 1);
-		assert_eq!(AtLeastOne::<ConstU32<5>>::get(), 5);
-		assert_eq!(AtLeastOne::<ConstU8<5>>::get(), 5);
+		assert_eq!(<AtLeastOne<ConstU32<5>> as Get<u32>>::get(), 5);
+		assert_eq!(<AtLeastOne<ConstU8<5>> as Get<u8>>::get(), 5);
 	}
 
 	#[test]
